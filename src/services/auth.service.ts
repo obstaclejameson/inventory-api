@@ -7,7 +7,6 @@ export const registerUser = async (
   name: string,
   email: string,
   password: string,
-  role_id: number,
 ) => {
   const existingUser = await findUserByEmail(email);
   if (existingUser) {
@@ -16,7 +15,7 @@ export const registerUser = async (
 
   const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
-  const user = await createUser(name, email, hashedPassword, role_id);
+  const user = await createUser(name, email, hashedPassword, 2);
 
   return user;
 };

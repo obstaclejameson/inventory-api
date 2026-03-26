@@ -1,16 +1,12 @@
 import pool from "../config/db";
-import { User } from "../types/User";
+import { User } from "../types/user";
 
 export const findUserByEmail = async (email: string): Promise<User | null> => {
-  try {
-    const result = await pool.query(`SELECT * FROM users WHERE email = $1`, [
-      email,
-    ]);
-    return result.rows[0] || null;
-  } catch (error) {
-    console.log("Error fetching user:", error);
-    return null;
-  }
+  const result = await pool.query("SELECT * FROM users WHERE email = $1", [
+    email,
+  ]);
+
+  return result.rows[0] || null;
 };
 
 export const createUser = async (
@@ -19,10 +15,10 @@ export const createUser = async (
   password: string,
   role_id: number,
 ): Promise<User> => {
-  const user = await pool.query(
-    `INSERT INTO users (name,email,password,role_id) VALUES ($1, $2, $3, $4) RETURNING *`,
+  const result = await pool.query(
+    "INSERT INTO users (name,email,password,role_id) VALUES ($1,$2,$3,$4) RETURNING *",
     [name, email, password, role_id],
   );
 
-  return user.rows[0];
+  return result.rows[0]
 };

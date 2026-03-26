@@ -10,10 +10,11 @@ const startServer = async (): Promise<void> => {
   try {
     await pool.query("SELECT 1");
     console.log("Database connected.");
+
     app.listen(PORT, () => console.log("Server running on port:", PORT));
   } catch (error) {
-    console.error("Database connection error:", error);
+    console.log("Database connection error:", error);
   }
 };
 
-startServer()
+startServer();
